@@ -15,7 +15,7 @@ export function StoryView({ person, people, onSelect, onBack }: {
       </div>}
       <footer className="story-footer">
         <div className="story-footer__heading">
-          <p className="eyebrow">Continue a escuta</p>
+          <p className="eyebrow"> </p>
           <h2>Outras vidas.<br /><em>Novos olhares.</em></h2>
         </div>
         <nav className="other-stories" aria-label="Conhecer as outras histórias">
