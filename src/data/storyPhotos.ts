@@ -94,7 +94,7 @@ const editorial: Record<string, Pick<StoryPhoto, 'alt' | 'caption'>> = {
   },
   'luiz-05': {
     alt: 'Luiz faz uma oração antes da refeição.',
-    caption: 'Luiz sempre senta no mesmo lugar. Diz ter poucos amigos, mas bons — alguns, inclusive, só conhece através da tela.',
+    caption: 'Luiz diz ter poucos amigos, mas bons — alguns, inclusive, só conhece através da tela. “Fico aqui nesse cantinho aqui, e não me misturo.” (Luiz sempre senta no mesmo lugar no centro de eventos da Cidade do Idoso).',
   },
 };
 
