@@ -76,14 +76,14 @@
       "id": "jaime-05",
       "src": "./images/jaime/optimized/seu Jaime 5.jpg",
       "originalSrc": "./images/jaime/seu Jaime 5.jpg",
-      "width": 1920,
+      "width": 1707,
       "height": 2560
     },
     {
       "id": "jaime-06",
       "src": "./images/jaime/optimized/seu Jaime 6.jpg",
       "originalSrc": "./images/jaime/seu Jaime 6.jpg",
-      "width": 1707,
+      "width": 1920,
       "height": 2560
     }
   ],
@@ -137,14 +137,14 @@
       "src": "./images/luiz/optimized/Luiz 1.jpg",
       "originalSrc": "./images/luiz/Luiz 1.jpg",
       "width": 2560,
-      "height": 1706
+      "height": 1707
     },
     {
       "id": "luiz-02",
       "src": "./images/luiz/optimized/Luiz 2.jpg",
       "originalSrc": "./images/luiz/Luiz 2.jpg",
       "width": 2560,
-      "height": 1707
+      "height": 1706
     },
     {
       "id": "luiz-03",
@@ -163,9 +163,9 @@
     {
       "id": "luiz-05",
       "src": "./images/luiz/optimized/Luiz 5.jpg",
-      "originalSrc": "./images/luiz/Luiz 5.jpg",
-      "width": 2472,
-      "height": 1648
+      "originalSrc": "./images/luiz/optimized/Luiz 5.jpg",
+      "width": 558,
+      "height": 871
     }
   ]
 }

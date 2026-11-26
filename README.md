@@ -20,8 +20,8 @@ Todas as fotografias são de **Emily Gilioli** e integram o acervo local do proj
 - Ajuste das imagens ao painel, preservando a proporção e preenchendo a área sem margens.
 - Nome completo e frase da entrevista na apresentação de cada participante.
 - Aberturas com aspas tipográficas em cobre e agrupamento dos nomes para equilibrar as quebras de linha.
-- Ensaios com seis fotos adicionais de Zélia, Jaime e Dorotilde e quatro de Luiz, inteiras e alinhadas alternadamente à esquerda e à direita, com os espaços laterais vazios.
-- Legendas imediatamente abaixo das fotos, acompanhando sua largura, em 10 px e entrelinha simples.
+- Ensaios com seis fotos adicionais de Zélia, Jaime e Dorotilde e cinco de Luiz, inteiras e alinhadas alternadamente à esquerda e à direita.
+- Textos-legenda em Georgia, ao lado das fotos em telas largas e logo abaixo em telas estreitas.
 - Contorno fino nas fotos dos ensaios e aparecimento suave de 180 ms ao entrar na tela, após o carregamento.
 - Navegação entre histórias, retorno à galeria e suporte ao histórico do navegador.
 - Indicador animado de rolagem na página inicial.
@@ -72,7 +72,7 @@ No PowerShell, caso a execução de `npm.ps1` esteja restrita, utilize `npm.cmd`
 | `src/components/CityGallery.tsx` | Galeria da Cidade do Idoso e visualização ampliada. |
 | `src/components/SiteFooter.tsx` | Créditos e contatos. |
 | `src/data/interviewees.ts` | Identificação dos participantes, fotografias e conteúdo das entrevistas. |
-| `src/data/storyPhotos.ts` | Descrições acessíveis e campos de legenda das fotos de cada participante. |
+| `src/data/storyPhotos.ts` | Descrições acessíveis e textos-legenda das fotos de cada participante. |
 | `src/data/storyImages.json` | Caminhos e dimensões dos ensaios, gerados pelo script de preparação. |
 | `src/data/city.ts` | Apresentação da Cidade do Idoso, fotografia e referência do texto. |
 | `src/data/cityGallery.ts` | Descrições acessíveis das fotografias da galeria. |
@@ -106,7 +106,7 @@ Os quatro retratos expandidos e a capa da Cidade do Idoso usam versões JPEG em 
 powershell -NoProfile -File scripts/prepare-main-images.ps1
 ```
 
-Os ensaios de Zélia, Jaime e Dorotilde reúnem seis fotos além do retrato da abertura; o de Luiz reúne quatro. Cada sequência acompanha a numeração no final dos nomes dos arquivos. Os originais ficam nas pastas `public/images/zelia/`, `jaime/`, `dorotilde/` e `luiz/`.
+Os ensaios de Zélia, Jaime e Dorotilde reúnem seis fotos além do retrato da abertura. O de Luiz reúne cinco. Cada sequência acompanha a numeração no final dos nomes dos arquivos. Os originais ficam nas pastas `public/images/zelia/`, `jaime/`, `dorotilde/` e `luiz/`. A quinta foto de Luiz está disponível em `luiz/optimized/`.
 
 Para gerar as versões leves dos ensaios e atualizar `src/data/storyImages.json`, execute no Windows:
 
@@ -114,7 +114,7 @@ Para gerar as versões leves dos ensaios e atualizar `src/data/storyImages.json`
 powershell -NoProfile -File scripts/prepare-story-photos.ps1
 ```
 
-O script cria uma subpasta `optimized/` em cada pasta com fotos numeradas. A quantidade esperada é configurada por participante em `$expectedCounts`: seis para Zélia, Jaime e Dorotilde e quatro para Luiz. A numeração começa em 1 e não pode ter lacunas ou repetições; uma pasta sem fotos numeradas é aceita enquanto seu ensaio estiver pendente. Os retratos da abertura não entram nessa contagem. As versões preservam as proporções, com lado maior de até 2560 pixels e qualidade JPEG 88. Os textos de legenda permanecem separados da geração das imagens.
+O script cria uma subpasta `optimized/` em cada pasta com fotos numeradas e reutiliza a quinta foto de Luiz quando ela está disponível apenas nessa subpasta. A quantidade esperada é configurada por participante em `$expectedCounts`. A numeração começa em 1, em sequência e sem repetições. Os retratos da abertura ficam fora dessa contagem. As versões preservam as proporções, com lado maior de até 2560 pixels e qualidade JPEG 88. Os textos-legenda são editados separadamente.
 
 As 44 fotografias da galeria da Cidade do Idoso ficam em `public/images/cidadedoidoso/`, com os nomes `editadas_1.jpg` a `editadas_44.jpg`. A galeria segue essa ordem numérica e usa versões leves da subpasta `optimized/`: miniaturas na grade e imagens maiores na ampliação. O visualizador mantém a navegação e o fechamento na própria página, com os rótulos "Anterior" e "Próxima" também nas telas menores. Os originais permanecem no acervo do projeto.
 
@@ -138,13 +138,9 @@ Os dados editoriais ficam separados dos componentes em `src/data/`.
 | `quote` | Frase da entrevista. |
 | `photos` | Fotos adicionais do ensaio, com descrição acessível e legenda. |
 
-As fotografias, os nomes e as frases de abertura correspondem aos participantes. A narrativa abaixo da abertura é construída com fotos, pequenos fragmentos e falas nas legendas. Os espaços ao lado das imagens permanecem vazios, sem textos ou elementos de preenchimento.
+Após o retrato de abertura, o ensaio alterna fotos à esquerda e à direita e reúne fragmentos narrativos e falas das entrevistas. Para editar esses textos-legenda, use o campo `caption` em `src/data/storyPhotos.ts`. O identificador `zelia-01`, por exemplo, corresponde ao arquivo numerado 1 de Zélia. O campo `alt` descreve o conteúdo visual da foto para leitores de tela.
 
-Para inserir as legendas, preencha `caption` em `src/data/storyPhotos.ts`. O identificador `zelia-01`, por exemplo, corresponde ao arquivo numerado 1 de Zélia. Os campos estão vazios até o recebimento dos textos e só aparecem na página quando preenchidos. O campo `alt` descreve visualmente a imagem para leitores de tela e pode ser revisado separadamente.
-
-As legendas são planejadas para 1 a 3 linhas e usam fonte de 10 px, entrelinha simples e a largura exata da imagem. Quebras de linha explícitas são preservadas; o texto não é truncado se ocupar mais linhas em uma tela menor. As fotos mantêm suas proporções e a alternância de alinhamento também no celular.
-
-As fotos da sequência usam 90% da largura prevista no primeiro layout para cada formato de imagem, com a altura ajustada proporcionalmente. Os intervalos entre elas variam de 32 a 64 px para manter a página mais compacta.
+Os textos-legenda usam Georgia, corpo de 18 a 21 px na configuração padrão do navegador e entrelinha de 1,6. As quebras de linha dos diálogos são preservadas, e a largura do texto acompanha a tela. As fotografias mantêm suas proporções.
 
 Os links diretos usam o parâmetro `historia`:
 

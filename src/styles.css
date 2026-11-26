@@ -103,15 +103,45 @@ p, h1, h2, blockquote { margin: 0; }
 #narrativa { scroll-margin-top: 24px; }
 #narrativa:focus { outline: none; }
 .story-content { max-width: 1320px; margin: 0 auto; padding: clamp(40px, 4vw, 64px) var(--gutter) clamp(48px, 5vw, 80px); }
-.story-photo { width: 64.8%; margin: 0; }
-.story-photo--portrait { width: 45%; }
-.story-photo--square { width: 54%; }
-.story-photo:nth-child(even) { margin-left: auto; }
-.story-photo + .story-photo { margin-top: clamp(32px, 4vw, 64px); }
-.story-photo img { width: 100%; height: auto; object-fit: contain; box-shadow: 0 0 0 1px #24231f24; }
+.story-photo {
+  --story-photo-width: 79.2%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+}
+.story-photo--portrait { --story-photo-width: 64.8%; }
+.story-photo--square { --story-photo-width: 72%; }
+.story-photo + .story-photo { margin-top: clamp(40px, 5vw, 72px); }
+.story-photo img { width: var(--story-photo-width); height: auto; object-fit: contain; box-shadow: 0 0 0 1px #24231f24; }
 .story-photo--pending { opacity: 0; }
 .story-photo--revealed { animation: photo-appear 180ms ease-out; }
-.story-photo figcaption { width: 100%; margin-top: 6px; color: #565247; font: 400 10px/1 var(--sans); text-align: left; white-space: pre-line; overflow-wrap: anywhere; }
+.story-photo figcaption {
+  width: 100%;
+  max-width: 40ch;
+  color: var(--ink);
+  font: 400 clamp(1.125rem, 1rem + .35vw, 1.3125rem)/1.6 var(--serif);
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.story-photo:nth-child(even) > * { justify-self: end; }
+@media (min-width: 44rem) {
+  .story-photo {
+    --story-photo-width: 64.8%;
+    --story-photo-gap: clamp(24px, 3.8vw, 60px);
+    --story-photo-column: min(var(--story-photo-width), calc(100% - 16rem - var(--story-photo-gap)));
+    grid-template-columns: var(--story-photo-column) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--story-photo-gap);
+  }
+  .story-photo--portrait { --story-photo-width: 45%; }
+  .story-photo--square { --story-photo-width: 54%; }
+  .story-photo:nth-child(even) { grid-template-columns: minmax(0, 1fr) var(--story-photo-column); }
+  .story-photo img { width: 100%; }
+  .story-photo:nth-child(even) img { grid-area: 1 / 2; }
+  .story-photo:nth-child(even) figcaption { grid-area: 1 / 1; }
+}
 .story-footer { background: var(--footer-bg); color: var(--paper); padding: 64px var(--gutter) 28px; }
 .story-footer__heading { display: flex; justify-content: space-between; align-items: start; gap: 30px; max-width: var(--footer-width); margin: 0 auto 48px; }
 .story-footer__heading > .eyebrow { color: var(--copper); padding-top: 8px; }
@@ -197,10 +227,6 @@ p, h1, h2, blockquote { margin: 0; }
   .story-intro__quote-mark { font-size: 64px; }
   .photo-credit { font-size: 9px; }
   .story-content { padding-top: 40px; padding-bottom: 48px; }
-  .story-photo { width: 79.2%; }
-  .story-photo--portrait { width: 64.8%; }
-  .story-photo--square { width: 72%; }
-  .story-photo + .story-photo { margin-top: 32px; }
   .story-footer { padding-top: 45px; }
   .story-footer__heading { flex-direction: column; gap: 18px; margin-bottom: 32px; }
   .story-footer h2 { width: 100%; font-size: 44px; }
